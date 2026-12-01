@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   vestedAmount,
+  remainingLocked,
   claimable,
   claimVested,
   assertGrant,
@@ -37,6 +38,14 @@ describe("vestedAmount", () => {
 
   it("does not exceed total past the end", () => {
     assert.equal(vestedAmount(grant, 9_999_999), 1000n);
+  });
+});
+
+describe("remainingLocked", () => {
+  it("is the complement of vested", () => {
+    assert.equal(remainingLocked(grant, 1_000_050), 1000n);
+    assert.equal(remainingLocked(grant, 1_000_500), 500n);
+    assert.equal(remainingLocked(grant, 2_000_000), 0n);
   });
 });
 
