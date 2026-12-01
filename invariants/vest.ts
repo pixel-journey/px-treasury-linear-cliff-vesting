@@ -51,6 +51,11 @@ export function vestedAmount(g: VestGrant, nowTs: number): bigint {
   return (g.total * elapsed) / dur;
 }
 
+/** Still locked: total minus vested. Ignores claimed. */
+export function remainingLocked(g: VestGrant, nowTs: number): bigint {
+  return g.total - vestedAmount(g, nowTs);
+}
+
 /** Claimable = vested - claimed. */
 export function claimable(g: VestGrant, nowTs: number): bigint {
   const v = vestedAmount(g, nowTs);
