@@ -64,6 +64,15 @@ export function claimable(g: VestGrant, nowTs: number): bigint {
 }
 
 /**
+ * Floor basis points of total that have vested (0–10000).
+ * Independent of claimed.
+ */
+export function vestProgressBps(g: VestGrant, nowTs: number): bigint {
+  const v = vestedAmount(g, nowTs);
+  return (v * 10_000n) / g.total;
+}
+
+/**
  * Permissionless claim for beneficiary: caller may be anyone;
  * payout is always credited to grant.beneficiary semantics (returned in result).
  */
