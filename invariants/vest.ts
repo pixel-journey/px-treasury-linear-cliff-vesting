@@ -82,6 +82,11 @@ export function secondsUntilCliff(g: VestGrant, nowTs: number): number {
   return nowTs >= cliffEnd ? 0 : cliffEnd - nowTs;
 }
 
+/** True when vestedAmount equals total (schedule complete). Independent of claimed. */
+export function isFullyVested(g: VestGrant, nowTs: number): boolean {
+  return vestedAmount(g, nowTs) === g.total;
+}
+
 /**
  * Permissionless claim for beneficiary: caller may be anyone;
  * payout is always credited to grant.beneficiary semantics (returned in result).
