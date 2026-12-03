@@ -73,6 +73,16 @@ export function vestProgressBps(g: VestGrant, nowTs: number): bigint {
 }
 
 /**
+ * Seconds until cliff ends (vesting can begin). 0 at and after cliff.
+ */
+export function secondsUntilCliff(g: VestGrant, nowTs: number): number {
+  assertGrant(g);
+  if (!Number.isInteger(nowTs) || nowTs < 0) throw new Error("bad nowTs");
+  const cliffEnd = g.startTs + g.cliffSec;
+  return nowTs >= cliffEnd ? 0 : cliffEnd - nowTs;
+}
+
+/**
  * Permissionless claim for beneficiary: caller may be anyone;
  * payout is always credited to grant.beneficiary semantics (returned in result).
  */
