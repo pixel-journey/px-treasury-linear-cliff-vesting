@@ -92,6 +92,11 @@ export function isBeforeCliff(g: VestGrant, nowTs: number): boolean {
   return secondsUntilCliff(g, nowTs) > 0;
 }
 
+/** True when the cliff has elapsed (secondsUntilCliff is zero). */
+export function isCliffReached(g: VestGrant, nowTs: number): boolean {
+  return secondsUntilCliff(g, nowTs) === 0;
+}
+
 /** True when vestedAmount equals total (schedule complete). Independent of claimed. */
 export function isFullyVested(g: VestGrant, nowTs: number): boolean {
   return vestedAmount(g, nowTs) === g.total;
