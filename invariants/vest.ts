@@ -63,6 +63,11 @@ export function claimable(g: VestGrant, nowTs: number): bigint {
   return v - g.claimed;
 }
 
+/** True when claimable is strictly positive. */
+export function isClaimable(g: VestGrant, nowTs: number): boolean {
+  return claimable(g, nowTs) > 0n;
+}
+
 /**
  * Floor basis points of total that have vested (0–10000).
  * Independent of claimed.
