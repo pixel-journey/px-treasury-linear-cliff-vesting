@@ -102,6 +102,12 @@ export function isFullyVested(g: VestGrant, nowTs: number): boolean {
   return vestedAmount(g, nowTs) === g.total;
 }
 
+/** True when claimed is still zero. Does not move tokens. */
+export function isNothingClaimed(g: VestGrant): boolean {
+  assertGrant(g);
+  return g.claimed === 0n;
+}
+
 /**
  * Permissionless claim for beneficiary: caller may be anyone;
  * payout is always credited to grant.beneficiary semantics (returned in result).
