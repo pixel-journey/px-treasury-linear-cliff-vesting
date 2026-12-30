@@ -4,6 +4,8 @@
 > **Sources:** [SOURCES.md](SOURCES.md)  
 > **Catalog:** `px-contract-examples-vault` (private; not this public course)
 
+When the cliff and the duration are both `100` seconds, second `1099` vests `0` and second `1100` vests the whole total. There is no partial second. [SAME-INSTANT.md](SAME-INSTANT.md).
+
 **Goal:** Teach **cliff then linear unlock**, and a **permissionless claim** that still credits the beneficiary (helper callers cannot redirect the payout).
 
 **Code under test:** `npm test` (unit + multi-claim composition).
